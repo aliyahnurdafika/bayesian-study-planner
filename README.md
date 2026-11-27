@@ -34,6 +34,7 @@ bayesian-study-planner/
 │   ├── bayesian_model.md
 │   ├── calendar_integration.md
 │   ├── study_planner.md
+│   ├── project_report.md
 │   └── test-cases.txt
 │
 ├── src/
