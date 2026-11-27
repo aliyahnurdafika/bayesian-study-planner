@@ -93,7 +93,7 @@ Run:
 python tests/test_bayesian_model.py
 ```
 
-Tests completed:
+Test coverage includes:
 - Bayesian Network nodes
 - Bayesian Network edges
 - Prior probability distributions
@@ -101,4 +101,5 @@ Tests completed:
 - Stress CPD
 - Exam Success CPD
 - Complete Bayesian model validation
+
 All unit tests passed successfully.

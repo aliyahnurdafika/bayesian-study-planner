@@ -110,8 +110,6 @@ Rest:            6.41
 
 In this example, Rest had the highest expected utility.
 
-Overall, these example results show that the planner is able to produce all three available actions under different conditions.
-
 ---
 
 ## Discussion
@@ -124,7 +122,7 @@ In the second tested scenario, all three concept difficulties were medium and th
 
 The third tested scenario was more interesting. All three concepts were easy, which increased the probability of higher Mastery and higher Exam Success. However, there were only a few days remaining before the exam, which could increase Stress. In this example, Rest received the highest expected utility.
 
-This result shows that the planner considers all possible combinations of Exam Success and Stress, and calculates the expected utility of each action before making the final recommendation. Overall, the results show the adaptive behavior expected from the system.
+This result shows that the planner considers all possible combinations of Exam Success and Stress, and calculates the expected utility of each action before making the final recommendation. Overall, these example results show that the planner is able to produce all three available actions under different conditions.
 
 ---
 

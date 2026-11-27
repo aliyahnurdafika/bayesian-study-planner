@@ -68,9 +68,7 @@ It stores the user's authorization information so the application can reuse the 
 
 ## Input
 
-`calendar_integration.py` is called by `study_planner.py` after the recommended action has been selected.
-
-It receives:
+`calendar_integration.py` receives the following values from `study_planner.py` after the recommended action has been selected:
 
 ```text
 - Recommended action

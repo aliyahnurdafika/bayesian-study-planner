@@ -54,9 +54,9 @@ The exam date must use `YYYY-MM-DD` format and cannot be in the past. The number
 
 ## Bayesian Inference
 
-Inference is performed using pgmpy's `BeliefPropagation`. Two queries are required for:
+Inference is performed using pgmpy's `BeliefPropagation`. Two queries are performed.
 
-The first calculates the marginal distributions, which describe the predicted student condition.
+The first calculates the marginal distributions, which describe the predicted student condition:
 
 ```text
 P(Mastery | evidence)
@@ -64,24 +64,28 @@ P(Stress | evidence)
 P(ExamSuccess | evidence)
 ```
 
-The second calculates the joint distribution since the utility of each study action depends on the combination of `ExamSuccess` and `Stress`.
+The second calculates the joint distribution since the utility of each study action depends on the combination of `ExamSuccess` and `Stress`:
 
 ```text
 P(ExamSuccess, Stress | evidence)
 ```
 
+**Note**: evidence = `Concept1Difficulty`, `Concept2Difficulty`, `Concept3Difficulty`, `DaysRemaining`
+
 ---
 
 ## Utility Design
 
-The planner gives each action a utility value based on the student's **Exam Success** and **Stress** levels.
+The utility function considers two predicted conditions: **Exam Success** and **Stress**.
+
+`ExamSuccess` represents the expected academic outcome, while `Stress` is included separately so the planner can also consider the student's well-being when choosing a study action.
 
 There are nine possible combinations of Exam Success and Stress. The utility values are manually chosen for this project. A higher utility value means the action is more suitable for that condition.
 
 The intended pattern is:
 
 ```text
-Lower ExamSuccess 
+Lower ExamSuccess
 → Intensive Study becomes more desirable
 
 Moderate ExamSuccess
@@ -107,13 +111,13 @@ Expected Utility = sum of P(ExamSuccess, Stress | evidence) × Utility
 For example, the expected utility of `Intensive Study` considers:
 
 ```text
-P(low success, low stress) × utility
+P(low success, low stress | evidence) × utility
 +
-P(low success, medium stress) × utility
+P(low success, medium stress | evidence) × utility
 +
 ...
 +
-P(high success, high stress) × utility
+P(high success, high stress | evidence) × utility
 ```
 
 The same calculation is performed separately for another actions.
@@ -141,7 +145,13 @@ Light Review
 ---
 
 ## Calendar Handoff
-After an action is selected, `study_planner.py` passes the recommendation to `calendar_integration.py`.
+After an action is selected, `study_planner.py` calls `create_study_event()` from `calendar_integration.py` and passes:
+
+```text
+- Recommended action
+- Study duration
+- Exam date
+```
 
 For `Intensive Study` or `Light Review`, the user can choose whether to add the recommendation to Google Calendar.
 
@@ -157,11 +167,12 @@ Run:
 python tests/test_study_planner.py
 ```
 
-Tests completed:
+Test coverage includes:
 - Intensive Study recommendation
 - Light Review recommendation
 - Rest recommendation
 - Days Remaining categorization
 - Valid and invalid difficulty input
 - Valid and invalid exam date input
+
 All unit tests passed successfully.
