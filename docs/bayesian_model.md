@@ -1,8 +1,7 @@
 # Bayesian Model
-This document describes the Bayesian Network used in the study planner, including its variables, dependencies, probability distributions, and model assumptions.
 
 ## Overview
-`bayesian_model.py` defines the Bayesian Network used to estimate the student's **Mastery**, **Stress**, and **Exam Success** based on concept difficulty and the number of days remaining before the exam.
+`bayesian_model.py` creates the Bayesian Network for the study planner. It uses **concept difficulty** and **days remaining before the exam** to predict the student's **Mastery**, **Stress**, and **Exam Success**.
 
 The model contains seven variables:
 
@@ -58,9 +57,7 @@ The four root nodes (`Concept1Difficulty`, `Concept2Difficulty`, `Concept3Diffic
 1/3
 ```
 
-When the planner is run, the user provides the observed states for the three concept difficulties and the exam date. The exam date is then converted into the `DaysRemaining` state. These observed values are used as evidence for Bayesian inference.
-
-The model assumes that concept difficulty affects the student's overall mastery. Mastery and the number of days remaining before the exam influence stress. Exam success is then estimated from both mastery and stress.
+When the planner runs, the user enters the difficulty level for three concepts (easy/medium/hard) and the exam date. The exam date is then converted into the `DaysRemaining` state. These observed values are used as evidence for Bayesian inference.
 
 ---
 
@@ -78,13 +75,15 @@ The CPD assumes that harder concepts make lower mastery more likely, while easie
 
 `Stress` is determined by `Mastery` and `DaysRemaining`.
 
-The CPD assumes that lower mastery and fewer days remaining make higher stress more likely. Both factors contribute to the student's stress level.
+The CPD assumes that lower mastery and fewer days remaining make higher stress more likely.
 
 ### Exam Success
 
 `ExamSuccess` is determined by `Mastery` and `Stress`.
 
 The CPD assumes that higher mastery increases the likelihood of exam success, while higher stress decreases it.
+
+---
 
 ## Unit Tests
 To check each function involved in constructing the Bayesian Network.
@@ -93,3 +92,13 @@ Run:
 ```bash
 python tests/test_bayesian_model.py
 ```
+
+Tests completed:
+- Bayesian Network nodes
+- Bayesian Network edges
+- Prior probability distributions
+- Mastery CPD
+- Stress CPD
+- Exam Success CPD
+- Complete Bayesian model validation
+All unit tests passed successfully.

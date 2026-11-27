@@ -13,6 +13,19 @@ Light Review    → 1 hour
 Rest            → no study event
 ```
 
+## Project Status
+
+**Status:** Completed
+
+The core features are implemented and working:
+- Bayesian Network construction and inference
+- Expected utility calculation
+- Study recommendation selection
+- Google Calendar integration
+- Unit testing
+
+**Detected issue:** Google OAuth tokens may expire or be revoked. If this happens, `token.json` must be removed and the user must complete the Google authorization process again.
+
 ## Project Structure
 
 ```text
@@ -20,7 +33,8 @@ bayesian-study-planner/
 ├── docs/
 │   ├── bayesian_model.md
 │   ├── calendar_integration.md
-│   └── study_planner.md
+│   ├── study_planner.md
+│   └── test-cases.txt
 │
 ├── src/
 │   ├── bayesian_model.py

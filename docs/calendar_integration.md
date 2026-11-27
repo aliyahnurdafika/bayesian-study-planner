@@ -1,62 +1,36 @@
 # Google Calendar Integration
 
 ## Overview
-
 This document explains what `calendar_integration.py` does and how to run it. The script connects the project to Google Calendar and creates study-session events based on the action selected through the expected utility calculation.
-
----
-
-## Workflow
-
-```text
-Student input (3 Concept difficulties + exam date)
-    ↓
-Bayesian Network
-    ↓
-Mastery / Stress / Exam Success
-    ↓
-Expected utility
-    ↓
-Recommended action
-    ↓
-Google Calendar Integration
-```
-
----
-
-## Project Structure
-
-```text
-bayesian-study-planner/
-├── docs/
-├── src/
-├── tests/
-├── .gitignore
-├── credentials.json
-├── README.md
-├── requirements.txt
-└── token.json
-```
-
-**Note:** `credentials.json` and `token.json` exist only on the local machine and are excluded from Git through `.gitignore` because they contain application authorization information and user access data, respectively.
 
 ---
 
 ## Requirements
 
-Install the project dependencies from the repository root:
+The Google Calendar integration requires a Google Cloud project with the **Google Calendar API enabled**.
 
-```bash
-python3 -m pip install -r requirements.txt
-```
-
-The Google Calendar integration uses:
+The project uses the following Google packages:
 
 - `google-api-python-client`
 - `google-auth-httplib2`
 - `google-auth-oauthlib`
 
-A Google Cloud project with the **Google Calendar API enabled** is also required.
+General project installation instructions are provided in the main `README.md`.
+
+---
+
+## Authentication Files
+
+The Google Calendar integration uses two local files:
+
+```text
+credentials.json
+token.json
+```
+
+`credentials.json` contains the OAuth application credentials, while `token.json` stores the user's authorization token after the first login.
+
+Both files are excluded from Git using `.gitignore` because they contain private authentication information.
 
 ---
 
@@ -64,7 +38,7 @@ A Google Cloud project with the **Google Calendar API enabled** is also required
 
 The project uses OAuth 2.0 to authorize access to Google Calendar.
 
-The Google Cloud configuration used for this project is:
+The configuration used for this project is:
 
 - Google Calendar API enabled
 - OAuth user type: **External**
@@ -72,41 +46,23 @@ The Google Cloud configuration used for this project is:
 - OAuth client type: **Desktop App**
 - The Google account used for testing is added under **Test users**
 
-After creating the Desktop App OAuth client, Google provides a JSON credentials file.
-
-The downloaded file is renamed to:
-
-```text
-credentials.json
-```
-
 ---
 
 ## `credentials.json`
 
-`credentials.json` identifies the application to Google's OAuth system.
+After creating the Desktop App OAuth client, Google provides a JSON credentials file.
 
-Conceptually:
+The downloaded file is renamed to `credentials.json`.
 
-```text
-credentials.json
-        ↓
-Identifies the Bayesian Study Planner
-        ↓
-Allows the Google OAuth login process to begin
-```
+It identifies the application to Google's OAuth system.
 
 ---
 
 ## `token.json`
 
-After the first successful OAuth login, Google authorization information is stored locally in:
+`token.json` is created automatically after the first successful Google authorization.
 
-```text
-token.json
-```
-
-Saving `token.json` prevents the user from having to complete the Google login flow every time the planner runs.
+It stores the user's authorization information so the application can reuse the authorization without requiring a new login every time the planner runs.
 
 ---
 
@@ -122,21 +78,16 @@ It receives:
 - Exam date
 ```
 
+---
+
 ## Output
 
-The Calendar behavior depends on the selected recommended action:
+If the selected action requires a study session, the module creates an event in the user's Google Calendar.
+
+The event includes:
 
 ```text
-Study Plan: 
-Intensive Study → creates a 5-hour study event
-Light Review    → creates a 1-hour study event
-Rest            → no study event is created
-```
-
-For a study action, the event is added to the user's Google Calendar and includes:
-
-```text
-- action
+- recommended action
 - study duration
 - exam date
 - start and end time
@@ -153,4 +104,8 @@ Study duration: 1 hour(s)
 Exam date: 2026-11-10
 ```
 
-The study session starts one hour after the planner is run. After the event is successfully created, the program prints a link to the Google Calendar event.
+The study session starts one hour after the planner is run.
+
+If the recommended action is `Rest`, no Calendar event is created.
+
+After an event is successfully created, the program prints a link to the Google Calendar event.

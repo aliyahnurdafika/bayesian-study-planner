@@ -1,0 +1,160 @@
+Testing Criteria: Unit test passed
+
+1. Bayesian Model
+
+case: test nodes
+input: build_model()
+expected output:
+{
+    "Concept1Difficulty",
+    "Concept2Difficulty",
+    "Concept3Difficulty",
+    "Mastery",
+    "DaysRemaining",
+    "Stress",
+    "ExamSuccess"
+}
+assert set(model.nodes()) == expected output
+Result: PASS
+
+case: test edges
+input: build_model()
+expected output:
+{
+    ("Concept1Difficulty", "Mastery"),
+    ("Concept2Difficulty", "Mastery"),
+    ("Concept3Difficulty", "Mastery"),
+    ("Mastery", "Stress"),
+    ("DaysRemaining", "Stress"),
+    ("Mastery", "ExamSuccess"),
+    ("Stress", "ExamSuccess")
+}
+assert set(model.edges()) == expected_output
+Result: PASS
+
+case: test prior probability for concept difficulties that are uniformly distributed
+input: easy, medium, hard
+expected output: [1/3, 1/3, 1/3]
+assert cpd.get_values().flatten().tolist() == expected_output
+Result: PASS
+
+case: Mastery CPD has the correct variable name and three possible states (low, medium, high)
+input:  model = build_model()
+        add_mastery_cpd(model)
+        cpd = model.get_cpds("Mastery")
+expected output: Variable = "Mastery", Variable Card = 3
+assert cpd.variable == "Mastery"
+assert cpd.variable_card == 3
+Result: PASS
+
+case: Stress CPD has the correct variable name and three possible states (low, medium, high)
+input:  model = build_model()
+        add_stress_cpd(model)
+        cpd = model.get_cpds("Stress")
+expected output: Variable = "Stress", Variable Card = 3
+assert cpd.variable == "Stress"
+assert cpd.variable_card == 3
+Result: PASS
+
+case: ExamSuccess CPD has the correct variable name and three possible states (low, medium, high)
+input:  model = build_model()
+        add_exam_success_cpd(model)
+        cpd = model.get_cpds("ExamSuccess")
+expected output: Variable = "ExamSuccess", Variable Card = 3
+assert cpd.variable == "ExamSuccess"
+assert cpd.variable_card == 3
+Result: PASS
+
+case: check the completed Bayesian Network is valid
+input: model = create_bayesian_model()
+expected output: True
+assert model.check_model() is True
+Result: PASS
+
+
+2. Study Planner
+
+case: Intensive Study recommendation
+input: 
+    model = create_bayesian_model()
+    evidence = {
+        "Concept1Difficulty": "hard",
+        "Concept2Difficulty": "hard",
+        "Concept3Difficulty": "hard",
+        "DaysRemaining": "moderate",
+    }
+    result, joint_distribution = run_inference(model, evidence)
+    best_action, expected_utilities = choose_best_action(joint_distribution)
+expected output = "Intensive Study"
+assert best_action == expected output
+Result: PASS
+
+case: Light Review recommendation
+input: 
+    model = create_bayesian_model()
+    evidence = {
+        "Concept1Difficulty": "medium",
+        "Concept2Difficulty": "medium",
+        "Concept3Difficulty": "medium",
+        "DaysRemaining": "moderate",
+    }
+    result, joint_distribution = run_inference(model, evidence)
+    best_action, expected_utilities = choose_best_action(joint_distribution)
+expected output = "Light Review"
+assert best_action == expected output
+Result: PASS
+
+case: Rest recommendation
+Input: 
+    model = create_bayesian_model()
+    evidence = {
+        "Concept1Difficulty": "easy",
+        "Concept2Difficulty": "easy",
+        "Concept3Difficulty": "easy",
+        "DaysRemaining": "few",
+    }
+    result, joint_distribution = run_inference(model, evidence)
+    best_action, expected_utilities = choose_best_action(joint_distribution)
+expected output = "Rest"
+assert best_action == expected output
+Result: PASS
+
+case: DaysRemaining categorization
+input: 2 days, 5 days, 10 days
+expected output: few, moderate, many
+assert categorize_days(2) == "few"
+assert categorize_days(5) == "moderate"
+assert categorize_days(10) == "many"
+Result: PASS
+
+case: invalid and valid difficulty input
+input: 
+    inputs = iter(["banana", "easy"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+expected output = "easy"
+assert get_difficulty("Concept 1") == expected output
+Result: PASS
+
+case: numeric difficulty input
+input:
+    inputs = iter(["123", "medium"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+expected output = "medium"
+assert get_difficulty("Concept 1") == expected output
+Result: PASS
+
+case: invalid (past) and valid exam date
+input: 
+    inputs = iter(["2020-01-01", "2099-01-01"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+expected output = date(2099, 1, 1)
+assert get_exam_date() == expected output
+Result: PASS
+
+case: invalid exam date format
+input: 
+    inputs = iter(["January 1, 2099", "2099-01-01"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+expected output = date(2099, 1, 1)
+assert get_exam_date() == expected output
+Result: PASS

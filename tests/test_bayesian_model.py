@@ -72,5 +72,3 @@ def test_create_bayesian_model():
     model = create_bayesian_model()
 
     assert model.check_model() is True
-
-# Run: python3 -m pytest tests/test_bayesian_model.py

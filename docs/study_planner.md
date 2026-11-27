@@ -24,7 +24,7 @@ The three possible actions are:
 ```text
 Intensive Study → 5 hours
 Light Review    → 1 hour
-Rest            → 0 hours
+Rest            → No calendar event created
 ```
 
 ---
@@ -74,9 +74,9 @@ P(ExamSuccess, Stress | evidence)
 
 ## Utility Design
 
-The planner uses handcrafted utility values to represent how desirable each action is under different combinations of `ExamSuccess` and `Stress`.
+The planner gives each action a utility value based on the student's **Exam Success** and **Stress** levels.
 
-There are nine possible combinations and the values are design assumptions. Higher utility values indicate that an action is more desirable for a given condition.
+There are nine possible combinations of Exam Success and Stress. The utility values are manually chosen for this project. A higher utility value means the action is more suitable for that condition.
 
 The intended pattern is:
 
@@ -143,14 +143,25 @@ Light Review
 ## Calendar Handoff
 After an action is selected, `study_planner.py` passes the recommendation to `calendar_integration.py`.
 
-```text
-Recommended Action
-        ↓
-Study Planner
-        ↓
-Calendar Integration
-```
-
 For `Intensive Study` or `Light Review`, the user can choose whether to add the recommendation to Google Calendar.
 
 For `Rest`, no study session is added.
+
+---
+
+## Unit Tests
+To check the main functions involved in the study planner.
+
+Run:
+```bash
+python tests/test_study_planner.py
+```
+
+Tests completed:
+- Intensive Study recommendation
+- Light Review recommendation
+- Rest recommendation
+- Days Remaining categorization
+- Valid and invalid difficulty input
+- Valid and invalid exam date input
+All unit tests passed successfully.
