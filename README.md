@@ -13,6 +13,16 @@ Light Review    → 1 hour
 Rest            → no study event
 ```
 
+## Project Report and Documentation
+
+The project report and documentation are available under the `docs/` folder:
+
+- [Project Report](docs/project_report.md)
+- [Bayesian Model](docs/bayesian_model.md)
+- [Study Planner](docs/study_planner.md)
+- [Google Calendar Integration](docs/calendar_integration.md)
+- [Test Cases](docs/test-cases.txt)
+
 ## Project Status
 
 **Status:** Completed
